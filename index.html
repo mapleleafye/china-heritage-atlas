@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中华景迹地图｜中国大陆景点与历史古迹索引</title>
+    <meta
+      name="description"
+      content="按省份、区域与类型浏览中国大陆代表性自然景观、历史古迹、古城古镇、博物馆与文化遗产。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ink-wash" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark">景</span>
+        <span>
+          <strong>中华景迹地图</strong>
+          <small>山河名胜 · 历史古迹 · 文化遗产</small>
+        </span>
+      </a>
+      <nav aria-label="主要导航">
+        <a href="#atlas">景迹索引</a>
+        <a href="#regions">区域概览</a>
+        <a href="#method">整理方法</a>
+      </nav>
+      <button class="ghost-button" id="resetButton" type="button">重置筛选</button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>中国大陆景点与历史古迹，整理成一张可扩展的文化地图。</h1>
+          <p>
+            这是一份面向学习、旅行规划和内容创作的图文索引。第一版覆盖大陆 31 个省级地区，
+            每地收录代表性的山川名胜、古迹遗址、古城古镇、博物馆与文化遗产。
+          </p>
+          <div class="search-card" role="search">
+            <label for="searchInput">搜索省份、城市、景点或关键词</label>
+            <div class="search-row">
+              <input id="searchInput" type="search" placeholder="例如：敦煌、故宫、黄山、古城、石窟" />
+              <button id="searchButton" type="button">查找</button>
+            </div>
+          </div>
+          <div class="stats" aria-label="数据概览">
+            <span><strong id="provinceCount">31</strong>省级地区</span>
+            <span><strong id="spotCount">0</strong>个代表景迹</span>
+            <span><strong>5</strong>大分类</span>
+          </div>
+        </div>
+        <aside class="hero-map" aria-label="文化地图摘要">
+          <div class="map-ring"></div>
+          <h2>区域速览</h2>
+          <p>华北、东北、华东、中南、西南、西北六大区域，一屏切换。</p>
+          <ul id="regionPills"></ul>
+        </aside>
+      </section>
+
+      <section class="toolbar" id="atlas" aria-label="景迹筛选工具">
+        <div>
+          <h2>景迹索引</h2>
+          <p id="resultSummary">正在载入数据……</p>
+        </div>
+        <div class="filters" id="categoryFilters" aria-label="类型筛选"></div>
+      </section>
+
+      <section class="layout">
+        <aside class="province-panel" aria-label="省份列表">
+          <div class="panel-title">按地区浏览</div>
+          <div id="provinceList" class="province-list"></div>
+        </aside>
+        <section class="cards" id="cards" aria-live="polite"></section>
+      </section>
+
+      <section class="regions" id="regions">
+        <h2>区域概览</h2>
+        <div id="regionOverview" class="region-grid"></div>
+      </section>
+
+      <section class="method" id="method">
+        <h2>整理方法</h2>
+        <div class="method-grid">
+          <article>
+            <span>01</span>
+            <h3>先按省级地区建目录</h3>
+            <p>每个地区独立成卡片，便于继续补充城市、年代、门票、路线、图片和引用来源。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>再按类型归并</h3>
+            <p>自然景观、历史古迹、古城古镇、博物馆、文化遗产分层展示，学习和检索都更清楚。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>保留“第一版”边界</h3>
+            <p>本项目是代表性索引，不声称穷尽所有景点；后续可用数据表持续增补与校对。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>中华景迹地图 · 适合 GitHub Pages 发布的静态项目</p>
+    </footer>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
