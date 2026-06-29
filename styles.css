@@ -451,7 +451,65 @@ h1 {
   background: rgba(255, 255, 255, 0.48);
 }
 
-.spot div {
+.spot-media {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 14px;
+  border-radius: 15px;
+  background: rgba(45, 119, 107, 0.08);
+  aspect-ratio: 16 / 9;
+}
+
+.spot-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.spot:hover .spot-media img {
+  transform: scale(1.035);
+}
+
+.spot-media figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 999px;
+  color: #fffaf0;
+  background: rgba(38, 51, 45, 0.66);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+}
+
+.spot-media a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.spot-media a:hover {
+  text-decoration: underline;
+}
+
+.spot-media small {
+  overflow: hidden;
+  color: rgba(255, 250, 240, 0.82);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.needs-photo .spot-media figcaption {
+  background: rgba(180, 87, 62, 0.78);
+}
+
+.spot-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -601,7 +659,7 @@ footer {
     flex-direction: column;
   }
 
-  .spot div {
+  .spot-heading {
     display: block;
   }
 }
